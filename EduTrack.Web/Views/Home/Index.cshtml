@@ -1,0 +1,29 @@
+﻿@{
+    ViewData["Title"] = "Головна";
+}
+
+<div class="text-center mt-5">
+    <h1 class="display-4 fw-bold text-primary">EduTrack System</h1>
+    <p class="lead mb-4">Сучасна система моніторингу успішності студентів.</p>
+    
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">📚 Студенти</h5>
+                    <p class="card-text">Перегляд списку груп, пошук студентів та доступ до їх залікових карток.</p>
+                    <a asp-controller="Students" asp-action="Index" class="btn btn-primary">Перейти до списку</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100 border-warning">
+                <div class="card-body">
+                    <h5 class="card-title">Контроль боргів</h5>
+                    <p class="card-text">Швидкий моніторинг студентів, які мають академічну заборгованість.</p>
+                    <a asp-controller="Students" asp-action="Arrears" class="btn btn-warning">Перевірити боржників</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,53 @@
+@using EduTrack.Api
+@model IEnumerable<Student>
+
+@{
+    ViewData["Title"] = ViewData["Title"] ?? "Студенти";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>🎓 @ViewData["Title"]</h2>
+        <div>
+            <a asp-action="Index" class="btn btn-outline-secondary">Всі студенти</a>
+            <a asp-action="Arrears" class="btn btn-warning">Переглянути боржників</a>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <table class="table table-hover table-striped mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>ПІБ</th>
+                        <th>Група</th>
+                        <th>Спеціальність</th>
+                        <th class="text-center">Дії</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var student in Model)
+                    {
+                        // Перевіряємо, чи є борги для підсвітки рядка
+                        bool hasDebt = student.Grades.Any(g => !g.IsPassed);
+                        <tr class="@(hasDebt ? "table-danger" : "")">
+                            <td>@student.StudentId</td>
+                            <td>
+                                <strong>@student.FullName</strong>
+                                @if(hasDebt) { <span class="badge bg-danger ms-2">Борг</span> }
+                            </td>
+                            <td>@student.Group</td>
+                            <td>@student.Speciality</td>
+                            <td class="text-center">
+                                <a asp-action="Details" asp-route-id="@student.StudentId" class="btn btn-sm btn-primary">
+                                    📄 Заліковка
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
