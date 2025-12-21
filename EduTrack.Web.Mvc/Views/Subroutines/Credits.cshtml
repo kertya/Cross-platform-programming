@@ -1,0 +1,48 @@
+@{
+    ViewData["Title"] = "Розрахунок кредитів ECTS";
+}
+
+<div class="container mt-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index">Інструменти</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Кредити</li>
+        </ol>
+    </nav>
+
+    <h3>Калькулятор кредитів ECTS</h3>
+    <p class="text-secondary">
+        Ця підпрограма підсумовує кількість отриманих кредитів за семестр або рік. 
+        Стандартний навчальний рік зазвичай складає 60 кредитів.
+    </p>
+
+    <div class="card shadow-sm p-4" style="max-width: 500px;">
+        <div class="mb-3">
+            <label class="form-label">Введіть кредити за кожен предмет (через пробіл або кому):</label>
+            <textarea id="creditsInput" class="form-control" rows="3" placeholder="3, 4.5, 5, 3, 6"></textarea>
+            <div class="form-text">Ви можете копіювати значення прямо зі своєї відомості.</div>
+        </div>
+        
+        <button onclick="sumCredits()" class="btn btn-warning">Підсумувати кредити</button>
+
+        <div class="mt-4">
+            <h4 class="display-6">Всього: <span id="totalCredits" class="text-primary">0</span> ECTS</h4>
+        </div>
+    </div>
+</div>
+
+<script>
+    function sumCredits() {
+        const input = document.getElementById('creditsInput').value;
+        // Регулярний вираз для пошуку всіх чисел (цілих та дробових)
+        const numbers = input.match(/\d+(\.\d+)?/g);
+        
+        if (numbers) {
+            const total = numbers.reduce((acc, curr) => acc + parseFloat(curr), 0);
+            document.getElementById('totalCredits').innerText = total;
+        } else {
+            document.getElementById('totalCredits').innerText = "0";
+            alert("Будь ласка, введіть числа.");
+        }
+    }
+</script>

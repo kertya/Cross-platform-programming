@@ -1,0 +1,21 @@
+<div class="container mt-4">
+    <h3>Розрахунок середнього балу (GPA)</h3>
+    <p class="text-secondary">Введіть ваші оцінки через кому, щоб отримати середній бал.</p>
+    <div class="card p-4">
+        <div class="mb-3">
+            <label class="form-label">Оцінки (напр. 95, 80, 100):</label>
+            <input type="text" id="gradesInput" class="form-control" placeholder="95, 80, 70" />
+        </div>
+        <button onclick="calculateGPA()" class="btn btn-success">Розрахувати</button>
+        <h4 class="mt-3">Результат: <span id="gpaResult" class="badge bg-info">0.0</span></h4>
+    </div>
+</div>
+
+<script>
+    function calculateGPA() {
+        let val = document.getElementById('gradesInput').value;
+        let arr = val.split(',').map(Number);
+        let avg = arr.reduce((a, b) => a + b, 0) / arr.length;
+        document.getElementById('gpaResult').innerText = avg.toFixed(2);
+    }
+</script>

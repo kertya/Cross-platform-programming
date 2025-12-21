@@ -1,0 +1,64 @@
+@{
+    ViewData["Title"] = "Аналіз відвідуваності";
+}
+
+<div class="container mt-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index">Інструменти</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Відвідуваність</li>
+        </ol>
+    </nav>
+
+    <h3>Аналіз відвідуваності занять</h3>
+    <p class="text-secondary">
+        Ця підпрограма розраховує відсоток відвіданих занять. 
+        Зазвичай для допуску до сесії необхідно мати не менше 75% відвідуваності.
+    </p>
+
+    <div class="card shadow-sm p-4" style="max-width: 500px;">
+        <div class="mb-3">
+            <label class="form-label">Загальна кількість годин за планом:</label>
+            <input type="number" id="totalHours" class="form-control" placeholder="напр. 64" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Кількість фактично відвіданих годин:</label>
+            <input type="number" id="attendedHours" class="form-control" placeholder="напр. 58" />
+        </div>
+        
+        <button onclick="calculateAttendance()" class="btn btn-primary">Розрахувати відсоток</button>
+
+        <div id="resultBox" class="mt-4 d-none">
+            <h5>Ваш результат: <span id="attendancePercent" class="badge">0%</span></h5>
+            <p id="attendanceAdvice" class="small mt-2"></p>
+        </div>
+    </div>
+</div>
+
+<script>
+    function calculateAttendance() {
+        const total = parseFloat(document.getElementById('totalHours').value);
+        const attended = parseFloat(document.getElementById('attendedHours').value);
+        const resultBox = document.getElementById('resultBox');
+        const percentSpan = document.getElementById('attendancePercent');
+        const advice = document.getElementById('attendanceAdvice');
+
+        if (total > 0 && attended >= 0) {
+            const percent = (attended / total) * 100;
+            resultBox.classList.remove('d-none');
+            percentSpan.innerText = percent.toFixed(1) + "%";
+
+            if (percent >= 75) {
+                percentSpan.className = "badge bg-success";
+                advice.innerText = "Чудово! У вас достатній рівень відвідуваності.";
+                advice.className = "text-success mt-2";
+            } else {
+                percentSpan.className = "badge bg-danger";
+                advice.innerText = "Увага! Відвідуваність нижче 75%. Можливі проблеми з допуском.";
+                advice.className = "text-danger mt-2";
+            }
+        } else {
+            alert("Будь ласка, введіть коректні дані (загальна кількість годин має бути більша за 0).");
+        }
+    }
+</script>

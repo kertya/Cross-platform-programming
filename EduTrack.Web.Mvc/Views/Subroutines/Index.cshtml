@@ -1,0 +1,40 @@
+@{
+    ViewData["Title"] = "Наші Інструменти";
+}
+
+<div class="text-center">
+    <h2 class="display-6">Оберіть підпрограму</h2>
+    <p class="text-muted">Ці інструменти доступні лише для авторизованих користувачів EduTrack.</p>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-4 mb-3">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Розрахунок GPA</h5>
+                <p class="card-text">Обчислює середній бал на основі введених оцінок.</p>
+                <a asp-action="Grades" class="btn btn-outline-primary">Відкрити</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Відвідуваність</h5>
+                <p class="card-text">Аналіз відсотка відвіданих занять за семестр.</p>
+                <a asp-action="Attendance" class="btn btn-outline-primary">Відкрити</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Кредити ECTS</h5>
+                <p class="card-text">Підрахунок загальної кількості отриманих кредитів.</p>
+                <a asp-action="Credits" class="btn btn-outline-primary">Відкрити</a>
+            </div>
+        </div>
+    </div>
+</div>
