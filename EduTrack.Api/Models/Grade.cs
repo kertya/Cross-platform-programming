@@ -15,6 +15,7 @@ public class Grade
     public string TypeOfControl { get; set; } = string.Empty; // Наприклад: "Лабораторна", "Іспит", "Курсова"
     public ControlStatus Status { get; set; } = ControlStatus.NotStarted; // Статус виконання
     public bool IsPassed { get; set; } // True, якщо зараховано (автоматично на основі Score > 60)
+    public DateTime DateCreated { get; set; } = DateTime.Now;
 
     // Навігаційні властивості
     public Student? Student { get; set; }

@@ -4,14 +4,33 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 
 var builder = WebApplication.CreateBuilder(args);
+var dbProvider = builder.Configuration["DbSettings:Provider"];
 
-// 1. Налаштування бази даних SQLite
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseSqlite("Data Source=edutrack.db"));
+{
+    switch (dbProvider)
+    {
+        case "SqlServer":
+            options.UseSqlServer(builder.Configuration.GetConnectionString("SqlServer"));
+            break;
+        case "Postgres":
+            options.UseNpgsql(builder.Configuration.GetConnectionString("Postgres"));
+            break;
+        case "InMemory":
+            options.UseInMemoryDatabase("EduTrack_InMemory_Db");
+            break;
+        default: // За замовчуванням Sqlite
+            options.UseSqlite(builder.Configuration.GetConnectionString("Sqlite"));
+            break;
+    }
+    options.ConfigureWarnings(w => w.Ignore(RelationalEventId.PendingModelChangesWarning));
 
-// 2. Налаштування Identity
+});
+
+// Налаштування Identity
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options => {
     options.Password.RequireDigit = true;
     options.Password.RequiredLength = 8;

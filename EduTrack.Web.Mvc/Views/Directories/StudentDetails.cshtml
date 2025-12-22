@@ -1,0 +1,40 @@
+@model EduTrack.Api.Student
+
+<div class="container mt-4">
+    <h2>Student Profile: @Model.FullName</h2>
+    <hr />
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title text-primary">Information</h5>
+                    <p><strong>Group:</strong> @Model.Group</p>
+                    <p><strong>Speciality:</strong> @Model.Speciality</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-8">
+            <h5>Academic Performance</h5>
+            <table class="table table-bordered shadow-sm">
+                <thead class="table-light">
+                    <tr>
+                        <th>Subject</th>
+                        <th>Score</th>
+                        <th>Control Type</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var grade in Model.Grades)
+                    {
+                        <tr>
+                            <td>@grade.Subject?.Name</td>
+                            <td><span class="badge bg-success">@grade.Score</span></td>
+                            <td>@grade.TypeOfControl</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <a asp-action="Students" class="btn btn-secondary">Back to List</a>
+        </div>
+    </div>
+</div>

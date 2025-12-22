@@ -1,0 +1,25 @@
+@model IEnumerable<EduTrack.Api.Student>
+
+@{ ViewData["Title"] = "Студенти"; }
+
+<h2>Довідник: Студенти</h2>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ПІБ</th>
+            <th>Група</th>
+            <th>Спеціальність</th>
+            <th>Дії</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model) {
+            <tr>
+                <td>@item.FullName</td>
+                <td>@item.Group</td>
+                <td>@item.Speciality</td>
+                <td><a asp-action="StudentDetails" asp-route-id="@item.StudentId" class="btn btn-info btn-sm">Деталі</a></td>
+            </tr>
+        }
+    </tbody>
+</table>

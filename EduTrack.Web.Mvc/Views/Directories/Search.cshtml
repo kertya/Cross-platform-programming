@@ -1,0 +1,50 @@
+@model IEnumerable<EduTrack.Api.Grade>
+
+<h2 class="mt-4">Advanced Search</h2>
+
+<div class="card card-body bg-light mb-4 shadow-sm">
+    <form asp-action="Search" method="get" class="row g-3">
+        <div class="col-md-3">
+            <label class="form-label">Student (starts with)</label>
+            <input type="text" name="nameStart" class="form-control" placeholder="e.g. Yelyzaveta" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Subject (ends with)</label>
+            <input type="text" name="subjectEnd" class="form-control" placeholder="e.g. Programming" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Date</label>
+            <input type="date" name="date" class="form-control" />
+        </div>
+        <div class="col-md-3 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary w-100">Apply Filters</button>
+        </div>
+    </form>
+</div>
+
+@if (Model != null && Model.Any()) {
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Student Name</th>
+                    <th>Subject</th>
+                    <th>Score</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model) {
+                    <tr>
+                        <td>@item.Student?.FullName</td>
+                        <td>@item.Subject?.Name</td>
+                        <td><span class="badge bg-info">@item.Score</span></td>
+                        <td>@item.DateCreated.ToShortDateString()</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+} else {
+    <div class="alert alert-warning">No records found matching your criteria.</div>
+}

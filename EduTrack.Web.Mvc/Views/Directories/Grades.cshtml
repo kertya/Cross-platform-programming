@@ -1,0 +1,27 @@
+@model IEnumerable<EduTrack.Api.Grade>
+
+@{ ViewData["Title"] = "Журнал оцінок"; }
+
+<h2>Центральна таблиця: Оцінки (JOIN)</h2>
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Студент (Таблиця Students)</th>
+            <th>Предмет (Таблиця Subjects)</th>
+            <th>Оцінка</th>
+            <th>Тип контролю</th>
+            <th>Дата</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model) {
+            <tr>
+                <td><strong>@item.Student?.FullName</strong></td>
+                <td>@item.Subject?.Name</td>
+                <td><span class="badge @(item.Score >= 60 ? "bg-success" : "bg-danger")">@item.Score</span></td>
+                <td>@item.TypeOfControl</td>
+                <td>@item.DateCreated.ToShortDateString()</td>
+            </tr>
+        }
+    </tbody>
+</table>

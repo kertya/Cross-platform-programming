@@ -17,6 +17,180 @@ namespace EduTrack.Web.Mvc.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "9.0.0");
 
+            modelBuilder.Entity("EduTrack.Api.Grade", b =>
+                {
+                    b.Property<int>("GradeId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsPassed")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Score")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("StudentId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("SubjectId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("TypeOfControl")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("GradeId");
+
+                    b.HasIndex("StudentId");
+
+                    b.HasIndex("SubjectId");
+
+                    b.ToTable("Grades");
+
+                    b.HasData(
+                        new
+                        {
+                            GradeId = 1,
+                            DateCreated = new DateTime(2025, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsPassed = true,
+                            Score = 95,
+                            Status = 2,
+                            StudentId = 1,
+                            SubjectId = 1,
+                            TypeOfControl = "Lab"
+                        },
+                        new
+                        {
+                            GradeId = 2,
+                            DateCreated = new DateTime(2025, 12, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsPassed = true,
+                            Score = 90,
+                            Status = 2,
+                            StudentId = 1,
+                            SubjectId = 2,
+                            TypeOfControl = "Exam"
+                        },
+                        new
+                        {
+                            GradeId = 3,
+                            DateCreated = new DateTime(2025, 12, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsPassed = false,
+                            Score = 55,
+                            Status = 1,
+                            StudentId = 2,
+                            SubjectId = 1,
+                            TypeOfControl = "Lab"
+                        },
+                        new
+                        {
+                            GradeId = 4,
+                            DateCreated = new DateTime(2025, 12, 22, 16, 57, 51, 415, DateTimeKind.Local).AddTicks(3987),
+                            IsPassed = true,
+                            Score = 88,
+                            Status = 2,
+                            StudentId = 3,
+                            SubjectId = 3,
+                            TypeOfControl = "Test"
+                        });
+                });
+
+            modelBuilder.Entity("EduTrack.Api.Student", b =>
+                {
+                    b.Property<int>("StudentId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("FullName")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Group")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Speciality")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("StudentId");
+
+                    b.ToTable("Students");
+
+                    b.HasData(
+                        new
+                        {
+                            StudentId = 1,
+                            FullName = "Yelyzaveta Kozii",
+                            Group = "IPZ-34",
+                            Speciality = "Software Engineering"
+                        },
+                        new
+                        {
+                            StudentId = 2,
+                            FullName = "Ivan Petrenko",
+                            Group = "IPZ-31",
+                            Speciality = "Computer Science"
+                        },
+                        new
+                        {
+                            StudentId = 3,
+                            FullName = "Anna Sydorenko",
+                            Group = "IPZ-34",
+                            Speciality = "Software Engineering"
+                        },
+                        new
+                        {
+                            StudentId = 4,
+                            FullName = "Yevhen Kovalenko",
+                            Group = "IPZ-32",
+                            Speciality = "Cyber Security"
+                        });
+                });
+
+            modelBuilder.Entity("EduTrack.Api.Subject", b =>
+                {
+                    b.Property<int>("SubjectId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Credits")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("SubjectId");
+
+                    b.ToTable("Subjects");
+
+                    b.HasData(
+                        new
+                        {
+                            SubjectId = 1,
+                            Credits = 5,
+                            Name = "Cross-platform Programming"
+                        },
+                        new
+                        {
+                            SubjectId = 2,
+                            Credits = 4,
+                            Name = "Database Systems"
+                        },
+                        new
+                        {
+                            SubjectId = 3,
+                            Credits = 3,
+                            Name = "Web Development"
+                        });
+                });
+
             modelBuilder.Entity("EduTrack.Web.Mvc.Models.ApplicationUser", b =>
                 {
                     b.Property<string>("Id")
@@ -214,6 +388,25 @@ namespace EduTrack.Web.Mvc.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("EduTrack.Api.Grade", b =>
+                {
+                    b.HasOne("EduTrack.Api.Student", "Student")
+                        .WithMany("Grades")
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("EduTrack.Api.Subject", "Subject")
+                        .WithMany("Grades")
+                        .HasForeignKey("SubjectId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Student");
+
+                    b.Navigation("Subject");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -263,6 +456,16 @@ namespace EduTrack.Web.Mvc.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("EduTrack.Api.Student", b =>
+                {
+                    b.Navigation("Grades");
+                });
+
+            modelBuilder.Entity("EduTrack.Api.Subject", b =>
+                {
+                    b.Navigation("Grades");
                 });
 #pragma warning restore 612, 618
         }
