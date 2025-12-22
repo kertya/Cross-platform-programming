@@ -1,0 +1,20 @@
+services:
+  # SQL Server для поточної роботи
+  edutrack-sql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: edutrack-sql-test
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=YourStrong@Password123
+    ports:
+      - "1433:1433"
+
+  # Postgres 
+  edutrack-db:
+    image: postgres:latest
+    container_name: edutrack-db
+    environment:
+      - POSTGRES_DB=EduTrack
+      - POSTGRES_PASSWORD=ghbdtn31
+    ports:
+      - "5432:5432"

@@ -35,6 +35,16 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-controller="Directories" asp-action="Search">Search</a>
                         </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-dark" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                                API Demo (Lab 5)
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" asp-controller="ApiDemo" asp-action="LegacyInterface">Legacy UI (v2 API)</a></li>
+                                <li><a class="dropdown-item" asp-controller="ApiDemo" asp-action="ModernInterface">Modern UI (v2 API)</a></li>
+                            </ul>
+                        </li>
                     </ul>
                     <ul class="navbar-nav">
                         @if (User.Identity.IsAuthenticated)

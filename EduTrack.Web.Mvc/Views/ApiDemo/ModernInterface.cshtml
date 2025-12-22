@@ -1,0 +1,28 @@
+<div class="card shadow">
+    <div class="card-header bg-primary text-white">
+        <h2 class="mb-0">Modern Student Dashboard</h2>
+    </div>
+    <div class="card-body">
+        <div id="stats" class="mb-3"></div> <div class="list-group" id="modern-list"></div>
+    </div>
+</div>
+
+<script>
+    fetch('/api/v2/students') //використовуємо останню версію
+        .then(res => res.json())
+        .then(json => {
+            // Новий інтерфейс використовує поле totalCount
+            document.getElementById('stats').innerHTML = 
+                `<span class="badge bg-info">Total Students: ${json.totalCount}</span> 
+                 <span class="badge bg-secondary">API: ${json.apiVersion}</span>`;
+
+            const container = document.getElementById('modern-list');
+            json.items.forEach(s => {
+                container.innerHTML += `
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        ${s.fullName}
+                        <span class="text-muted">${s.group}</span>
+                    </div>`;
+            });
+        });
+</script>

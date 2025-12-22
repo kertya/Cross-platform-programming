@@ -1,0 +1,21 @@
+<h2>Legacy Student Directory (Compatible Mode)</h2>
+<p class="text-muted">This page uses the old layout but fetches data from the <b>Latest API (v2)</b>.</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr><th>Name</th><th>Group</th></tr>
+    </thead>
+    <tbody id="data-list"></tbody>
+</table>
+
+<script>
+    fetch('/api/v2/students') // Використовуємо LATEST версію
+        .then(res => res.json())
+        .then(json => {
+            const container = document.getElementById('data-list');
+            // Старий інтерфейс просто бере масив 'items' і ігнорує нові поля
+            json.items.forEach(s => {
+                container.innerHTML += `<tr><td>${s.fullName}</td><td>${s.group}</td></tr>`;
+            });
+        });
+</script>

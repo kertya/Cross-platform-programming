@@ -5,6 +5,11 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.EntityFrameworkCore.Diagnostics;
+using Asp.Versioning;
+using Microsoft.OpenApi.Models;
+using EduTrack.Api; 
+
+AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
 
 var builder = WebApplication.CreateBuilder(args);
 var dbProvider = builder.Configuration["DbSettings:Provider"];
@@ -57,8 +62,75 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.LoginPath = "/Account/Login";
 });
 
+builder.Services.AddApiVersioning(options =>
+{
+    options.DefaultApiVersion = new ApiVersion(1, 0);
+    options.AssumeDefaultVersionWhenUnspecified = true;
+    options.ReportApiVersions = true;
+    options.ApiVersionReader = new UrlSegmentApiVersionReader();
+}).AddApiExplorer(options =>
+{
+    options.GroupNameFormat = "'v'VVV";
+    options.SubstituteApiVersionInUrl = true;
+});
+
+builder.Services.AddSwaggerGen(options =>
+{
+    options.SwaggerDoc("v1", new OpenApiInfo 
+    { 
+        Title = "EduTrack API", 
+        Version = "v1",
+        Description = "Стара версія API для сумісності" 
+    });
+
+    options.SwaggerDoc("v2", new OpenApiInfo 
+    { 
+        Title = "EduTrack API", 
+        Version = "v2", 
+        Description = "Нова версія API з розширеними даними" 
+    });
+});
+
 var app = builder.Build();
 
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+    try 
+    {
+        var context = services.GetRequiredService<ApplicationDbContext>();
+        
+        /*context.Database.EnsureDeleted();*/
+        context.Database.EnsureCreated();
+
+        // Додаємо тестові дані, якщо порожньо
+        if (!context.Students.Any())
+        {
+            context.Students.Add(new Student 
+            { 
+                FullName = "Test Student", 
+                Group = "IT-21", 
+                Speciality = "Software Engineering" 
+            });
+            context.SaveChanges();
+        }
+    }
+    catch (Exception ex)
+    {
+        var logger = services.GetRequiredService<ILogger<Program>>();
+        logger.LogError(ex, "Помилка при створенні бази даних.");
+    }
+}
+
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI(options =>
+    {
+        options.SwaggerEndpoint("/swagger/v1/swagger.json", "v1 API");
+        options.SwaggerEndpoint("/swagger/v2/swagger.json", "v2 API");
+    });
+}
 app.UseStaticFiles();
 app.UseRouting();
 
